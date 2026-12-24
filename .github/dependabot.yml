@@ -7,6 +7,13 @@ updates:
     groups:
       development:
         patterns: ['*']
+    ignore:
+      # typescript-eslint 8 requires TypeScript below 6.1.
+      - dependency-name: typescript
+        versions: ['>=6.1']
+      # Match the Node 24 runtime in .nvmrc and engines.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
